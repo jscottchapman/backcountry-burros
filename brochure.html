@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Backcountry Burros - Brochure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      color: #f4f1ec;
+      background: #0D0D0D;
+      width: 8.5in;
+      min-height: 11in;
+      margin: 0 auto;
+      padding: 0;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top banner */
+    .banner {
+      background: #30698C;
+      padding: 0.5in 0.65in 0.45in;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .banner img {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #F28F38;
+    }
+
+    .banner-text h1 {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 2.4rem;
+      color: #fff;
+      line-height: 1.1;
+    }
+
+    .banner-text .tagline {
+      font-size: 1.15rem;
+      color: #f4f1ec;
+      opacity: 0.9;
+      margin-top: 0.35rem;
+      line-height: 1.4;
+    }
+
+    .banner-text .location-line {
+      font-size: 0.85rem;
+      color: #F28F38;
+      font-weight: 600;
+      margin-top: 0.4rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Accent bar */
+    .accent-bar {
+      height: 5px;
+      background: linear-gradient(to right, #F28F38, #F27F3D);
+    }
+
+    /* Main content area */
+    .content {
+      padding: 0.4in 0.65in;
+    }
+
+    .intro-text {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: #f4f1ec;
+      max-width: 100%;
+      margin-bottom: 0.35in;
+      opacity: 0.92;
+    }
+
+    /* Services section */
+    .services-header {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 1.5rem;
+      color: #F28F38;
+      margin-bottom: 0.2in;
+    }
+
+    .service-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.25in;
+      margin-bottom: 0.35in;
+    }
+
+    .service-card {
+      background: #1a1a1a;
+      border: 1.5px solid #2a2a2a;
+      border-radius: 10px;
+      padding: 1.1rem 1rem;
+    }
+
+    .service-card h3 {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 1.15rem;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+
+    .service-card .highlight {
+      color: #F28F38;
+      font-weight: 700;
+      font-size: 1.35rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .service-card .sub {
+      font-size: 0.78rem;
+      color: #999;
+      margin-bottom: 0.6rem;
+    }
+
+    .service-card ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .service-card li {
+      font-size: 0.82rem;
+      color: #ccc;
+      padding: 0.15rem 0;
+      padding-left: 0.9rem;
+      position: relative;
+      line-height: 1.5;
+    }
+
+    .service-card li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.5rem;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #F28F38;
+    }
+
+    /* Why section */
+    .why-header {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 1.3rem;
+      color: #F28F38;
+      margin-bottom: 0.15in;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0.2in;
+      margin-bottom: 0.35in;
+    }
+
+    .why-item {
+      text-align: center;
+      padding: 0.6rem;
+    }
+
+    .why-item .icon {
+      font-size: 1.8rem;
+      margin-bottom: 0.4rem;
+      display: block;
+      color: #F28F38;
+      font-weight: 700;
+    }
+
+    .why-item h4 {
+      font-size: 0.88rem;
+      color: #fff;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .why-item p {
+      font-size: 0.75rem;
+      color: #aaa;
+      line-height: 1.5;
+    }
+
+    /* Season bar */
+    .season-bar {
+      background: #37748C;
+      border-radius: 8px;
+      padding: 0.7rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.3in;
+    }
+
+    .season-bar .left {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .season-bar .right {
+      font-size: 0.85rem;
+      color: #f4f1ec;
+      opacity: 0.9;
+    }
+
+    /* Bottom CTA */
+    .cta-section {
+      background: #30698C;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      text-align: center;
+    }
+
+    .cta-section h2 {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 1.4rem;
+      color: #fff;
+      margin-bottom: 0.3rem;
+    }
+
+    .cta-section p {
+      font-size: 0.88rem;
+      color: #f4f1ec;
+      opacity: 0.9;
+      margin-bottom: 0.15rem;
+    }
+
+    .cta-section .website-url {
+      font-size: 1.1rem;
+      color: #F28F38;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 0.15in 0.65in;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header Banner -->
+  <div class="banner">
+    <img src="logo.jpg" alt="Backcountry Burros of Montana logo">
+    <div class="banner-text">
+      <h1>Backcountry Burros<br>of Montana</h1>
+      <p class="tagline">Your camp. Already there.</p>
+      <p class="location-line">Beaverhead-Deer Lodge National Forest</p>
+    </div>
+  </div>
+  <div class="accent-bar"></div>
+
+  <!-- Content -->
+  <div class="content">
+    <p class="intro-text">Backcountry campsite rental and pack service with game retrieval on the Beaverhead-Deer Lodge National Forest. We operate on permitted campsites via Forest Service permit, packing your gear in and out with our burros so you can focus on the hunt.</p>
+
+    <!-- Services -->
+    <h2 class="services-header">Our Services</h2>
+    <div class="service-cards">
+      <div class="service-card">
+        <h3>Backcountry Campsite Rental</h3>
+        <div class="highlight">$100/night</div>
+        <div class="sub">+ packer &amp; animal fees</div>
+        <ul>
+          <li>Permitted backcountry campsite</li>
+          <li>Pack in and pack out included</li>
+          <li>Pre-scouted, vetted locations</li>
+          <li>Trip planning consultation</li>
+          <li>Scheduled pack-out on your timeline</li>
+          <li>Maximum group size: 6</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <h3>Pack Service &amp; Game Retrieval</h3>
+        <div class="highlight">From $400</div>
+        <div class="sub">Standalone or add-on to campsite</div>
+        <ul>
+          <li>Standalone game retrieval: $400/trip</li>
+          <li>Game retrieval add-on: $150/trip</li>
+          <li>Packer/wrangler: $250/day</li>
+          <li>Pack animal: $100/animal/direction</li>
+          <li>3-animal minimum per trip</li>
+          <li>Additional animals: $125/animal/dir.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Why Backcountry Burros -->
+    <h2 class="why-header">Why Backcountry Burros</h2>
+    <div class="why-grid">
+      <div class="why-item">
+        <span class="icon">&#9650;</span>
+        <h4>Forest Service Permitted</h4>
+        <p>Operating on legally permitted campsites on the Beaverhead-Deer Lodge National Forest.</p>
+      </div>
+      <div class="why-item">
+        <span class="icon">&#9670;</span>
+        <h4>Backcountry Experience</h4>
+        <p>Professional guiding, outfitting, and wilderness medical certification. We know this country.</p>
+      </div>
+      <div class="why-item">
+        <span class="icon">&#9679;</span>
+        <h4>Game Retrieval</h4>
+        <p>We'll pack out your game. Available standalone or as an add-on to any campsite booking.</p>
+      </div>
+    </div>
+
+    <!-- Season -->
+    <div class="season-bar">
+      <span class="left">2026 Season: September &ndash; mid-November</span>
+      <span class="right">50% deposit required to book &bull; Max group size: 6</span>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-section">
+      <h2>Ready to book your backcountry camp?</h2>
+      <p>Visit our website or get in touch to plan your trip.</p>
+      <span class="website-url">backcountryburros.com</span>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>&copy; 2026 Backcountry Burros of Montana</span>
+    <span>Beaverhead-Deer Lodge National Forest &bull; Western Montana</span>
+  </div>
+</body>
+</html>

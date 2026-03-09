@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Backcountry Burros - Rate Sheet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      color: #0D0D0D;
+      background: #fff;
+      width: 8.5in;
+      min-height: 11in;
+      margin: 0 auto;
+      padding: 0.5in 0.65in;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin-bottom: 0.2in;
+      padding-bottom: 0.12in;
+      border-bottom: 3px solid #30698C;
+    }
+
+    .header img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .header-text h1 {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 1.85rem;
+      color: #30698C;
+      line-height: 1.15;
+    }
+
+    .header-text p {
+      font-size: 0.95rem;
+      color: #3a3a3a;
+      margin-top: 0.1rem;
+    }
+
+    .header-text .website {
+      font-size: 0.85rem;
+      color: #F28F38;
+      font-weight: 600;
+      margin-top: 0.2rem;
+    }
+
+    h2 {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 1.2rem;
+      color: #30698C;
+      margin-top: 0.3in;
+      margin-bottom: 0.08in;
+      padding-bottom: 0.04in;
+      border-bottom: 1.5px solid #c8d5db;
+    }
+
+    .intro {
+      font-size: 0.85rem;
+      color: #3a3a3a;
+      margin-bottom: 0.15in;
+      line-height: 1.6;
+    }
+
+    /* Rate table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 0.15in;
+      font-size: 0.85rem;
+    }
+
+    thead th {
+      background: #30698C;
+      color: #fff;
+      text-align: left;
+      padding: 0.4rem 0.6rem;
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    tbody td {
+      padding: 0.4rem 0.6rem;
+      border-bottom: 1px solid #e0e0e0;
+      color: #0D0D0D;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f8f8f8;
+    }
+
+    .rate {
+      font-weight: 700;
+      color: #F28F38;
+      white-space: nowrap;
+    }
+
+    .note {
+      font-size: 0.75rem;
+      color: #3a3a3a;
+      font-style: normal;
+    }
+
+    .section-note {
+      font-size: 0.78rem;
+      color: #3a3a3a;
+      margin-bottom: 0.12in;
+      line-height: 1.55;
+    }
+
+    /* Example box */
+    .example-box {
+      background: #f4f8fa;
+      border: 1.5px solid #c8d5db;
+      border-radius: 6px;
+      padding: 0.6rem 0.75rem;
+      margin-bottom: 0.15in;
+    }
+
+    .example-box h3 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #30698C;
+      margin-bottom: 0.3rem;
+    }
+
+    .example-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0.5rem;
+    }
+
+    .example-item {
+      font-size: 0.78rem;
+      color: #3a3a3a;
+    }
+
+    .example-item .label {
+      font-weight: 600;
+      color: #0D0D0D;
+      font-size: 0.75rem;
+      margin-bottom: 0.1rem;
+    }
+
+    .example-item .line {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.08rem 0;
+    }
+
+    .example-item .total {
+      border-top: 1.5px solid #30698C;
+      margin-top: 0.2rem;
+      padding-top: 0.2rem;
+      font-weight: 700;
+      color: #F28F38;
+      font-size: 0.82rem;
+    }
+
+    /* Two column layout */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.2in;
+      margin-bottom: 0.1in;
+    }
+
+    .info-block h3 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #30698C;
+      margin-bottom: 0.1rem;
+    }
+
+    .info-block li {
+      font-size: 0.78rem;
+      color: #3a3a3a;
+      line-height: 1.5;
+      padding: 0.08rem 0;
+      padding-left: 0.75rem;
+      position: relative;
+      list-style: none;
+    }
+
+    .info-block ul { padding: 0; }
+
+    .info-block li::before {
+      content: "\2013";
+      position: absolute;
+      left: 0;
+      color: #F28F38;
+      font-weight: 700;
+    }
+
+    /* Terms */
+    .terms {
+      font-size: 0.75rem;
+      color: #3a3a3a;
+      line-height: 1.55;
+    }
+
+    .terms p {
+      margin-bottom: 0.3rem;
+    }
+
+    .terms strong {
+      color: #0D0D0D;
+    }
+
+    .footer {
+      margin-top: 0.25in;
+      padding-top: 0.1in;
+      border-top: 2px solid #30698C;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: #3a3a3a;
+    }
+
+    .footer .location {
+      font-weight: 600;
+      color: #30698C;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <img src="logo.jpg" alt="Backcountry Burros of Montana logo">
+    <div class="header-text">
+      <h1>Backcountry Burros of Montana</h1>
+      <p>Campsite Rental &amp; Pack Service &mdash; Beaverhead-Deer Lodge National Forest</p>
+      <p class="website">backcountryburros.com</p>
+    </div>
+  </div>
+
+  <h2>Rate Schedule &mdash; 2026 Season</h2>
+  <p class="intro">Backcountry Burros operates on permitted campsites on the Beaverhead-Deer Lodge National Forest via Forest Service permit. Season runs September through mid-November. All services subject to availability.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Service</th>
+        <th>Rate</th>
+        <th>Details</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Backcountry campsite rental</td>
+        <td class="rate">$100/night</td>
+        <td class="note">Permitted backcountry campsite. Pre-scouted and vetted locations.</td>
+      </tr>
+      <tr>
+        <td>Packer/wrangler fee</td>
+        <td class="rate">$250/day</td>
+        <td class="note">Charged on pack-in and pack-out days. Includes trip planning and coordination.</td>
+      </tr>
+      <tr>
+        <td>Pack animal</td>
+        <td class="rate">$100/animal/direction</td>
+        <td class="note">Per animal, per direction (in or out). 3-animal minimum per trip.</td>
+      </tr>
+      <tr>
+        <td>Additional animals (beyond 3)</td>
+        <td class="rate">$125/animal/direction</td>
+        <td class="note">Each additional pack animal beyond the 3-animal minimum.</td>
+      </tr>
+      <tr>
+        <td>Game retrieval (standalone)</td>
+        <td class="rate">$400/trip</td>
+        <td class="note">Packer and animals dispatched to retrieve and pack out game.</td>
+      </tr>
+      <tr>
+        <td>Game retrieval (add-on)</td>
+        <td class="rate">$150/trip</td>
+        <td class="note">Added to an existing campsite booking. Animals already in the field.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="section-note"><strong>Minimum per trip:</strong> 3 pack animals. <strong>Maximum group size:</strong> 6 people.</p>
+
+  <h2>Sample Trip Pricing</h2>
+  <div class="example-box">
+    <div class="example-grid">
+      <div class="example-item">
+        <div class="label">5-Night Hunting Camp (3 animals)</div>
+        <div class="line"><span>Campsite (5 nights)</span><span>$500</span></div>
+        <div class="line"><span>Packer (2 days)</span><span>$500</span></div>
+        <div class="line"><span>Animals (3 x 2 dir.)</span><span>$600</span></div>
+        <div class="line total"><span>Total</span><span>$1,600</span></div>
+      </div>
+      <div class="example-item">
+        <div class="label">3-Night Camp + Game Retrieval</div>
+        <div class="line"><span>Campsite (3 nights)</span><span>$300</span></div>
+        <div class="line"><span>Packer (2 days)</span><span>$500</span></div>
+        <div class="line"><span>Animals (3 x 2 dir.)</span><span>$600</span></div>
+        <div class="line"><span>Game retrieval add-on</span><span>$150</span></div>
+        <div class="line total"><span>Total</span><span>$1,550</span></div>
+      </div>
+      <div class="example-item">
+        <div class="label">Standalone Game Retrieval</div>
+        <div class="line"><span>Game retrieval</span><span>$400</span></div>
+        <div class="line total"><span>Total</span><span>$400</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>What's Included &amp; What Clients Provide</h2>
+  <div class="two-col">
+    <div class="info-block">
+      <h3>Included in All Services</h3>
+      <ul>
+        <li>Permitted backcountry campsite access</li>
+        <li>All packing and hauling via pack animals (burros)</li>
+        <li>Trip planning and site recommendations</li>
+        <li>Scheduled pack-out on client's timeline</li>
+        <li>Game retrieval coordination (when booked)</li>
+      </ul>
+    </div>
+    <div class="info-block">
+      <h3>Client Provides</h3>
+      <ul>
+        <li>Food and water</li>
+        <li>Personal clothing and footwear</li>
+        <li>Bear spray</li>
+        <li>Hunting licenses and tags</li>
+        <li>Maps, GPS, or navigation</li>
+        <li>Communication device (recommended)</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Deposit &amp; Cancellation Policy</h2>
+  <div class="terms">
+    <p><strong>Deposit:</strong> A non-refundable deposit of 50% of the estimated trip total is required to secure a booking. The remaining balance is due 30 days prior to the trip start date.</p>
+    <p><strong>Cancellation:</strong> Cancellations made more than 30 days before the trip start date forfeit the deposit only. Cancellations within 30 days of the trip start date forfeit the full trip amount. Rebooking for the same season may be accommodated based on availability.</p>
+    <p><strong>Weather &amp; conditions:</strong> If a trip cannot proceed due to unsafe conditions (fire, extreme weather, trail closures), a full credit will be issued for a future trip or a refund of the balance (deposit excluded).</p>
+  </div>
+
+  <h2>About the Operator</h2>
+  <div class="two-col">
+    <div class="info-block">
+      <h3>Qualifications</h3>
+      <ul>
+        <li>Professional guiding and outfitting experience</li>
+        <li>Wilderness medical certification</li>
+        <li>Experienced backcountry hunter and angler</li>
+        <li>Based in western Montana</li>
+      </ul>
+    </div>
+    <div class="info-block">
+      <h3>Operations</h3>
+      <ul>
+        <li>Season: September through mid-November</li>
+        <li>Location: Beaverhead-Deer Lodge National Forest</li>
+        <li>Permitted campsites via Forest Service permit</li>
+        <li>Pack animals: burros/donkeys</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span class="location">Backcountry Burros of Montana &bull; Beaverhead-Deer Lodge National Forest</span>
+    <span>backcountryburros.com &bull; Season: September &ndash; mid-November 2026</span>
+  </div>
+</body>
+</html>
