@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Backcountry Burros | Drop Camp Service in Montana's Pintler Mountains</title>
+  <meta name="description" content="Pack service, gear rental, and full camp setup in Montana's Pintler Mountains. We haul it in so you can enjoy the backcountry.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --color-bg: #f4f1ec;
+      --color-text: #0D0D0D;
+      --color-text-muted: #3a3a3a;
+      --color-accent: #F28F38;
+      --color-accent-hover: #F27F3D;
+      --color-accent-light: #fdf0e4;
+      --color-border: #c8d5db;
+      --color-card: #ffffff;
+      --color-hero-bg: #30698C;
+      --color-hero-text: #f4f1ec;
+      --color-teal: #37748C;
+      --font-body: 'DM Sans', system-ui, sans-serif;
+      --font-display: 'DM Serif Display', Georgia, serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--color-text);
+      background: var(--color-bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Skip Link */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 1rem;
+      background: var(--color-accent);
+      color: #fff;
+      padding: 0.5rem 1rem;
+      border-radius: 0 0 4px 4px;
+      z-index: 100;
+      font-weight: 600;
+    }
+    .skip-link:focus {
+      top: 0;
+    }
+
+    /* Layout */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Header */
+    header {
+      background: #0D0D0D;
+      color: var(--color-hero-text);
+      padding: 1.25rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: var(--color-hero-text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo img {
+      height: 48px;
+      width: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .hero-logo {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 2rem;
+    }
+
+    nav a {
+      color: var(--color-hero-text);
+      text-decoration: none;
+      margin-left: 2rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      opacity: 0.85;
+      transition: opacity 0.2s;
+    }
+    nav a:hover,
+    nav a:focus {
+      opacity: 1;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--color-hero-bg);
+      color: var(--color-hero-text);
+      padding: 5rem 0 6rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 3.75rem);
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 0 auto 2.5rem;
+      opacity: 0.9;
+      line-height: 1.7;
+    }
+
+    .hero-detail {
+      font-size: 0.95rem;
+      opacity: 0.7;
+      margin-top: 1.5rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      background: var(--color-accent);
+      color: #fff;
+      padding: 0.875rem 2.25rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn:hover,
+    .btn:focus {
+      background: var(--color-accent-hover);
+      transform: translateY(-1px);
+    }
+    .btn:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 3px;
+    }
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--color-accent);
+      color: var(--color-accent);
+    }
+    .btn-outline:hover,
+    .btn-outline:focus {
+      background: var(--color-accent);
+      color: #fff;
+    }
+
+    /* Section */
+    section {
+      padding: 5rem 0;
+    }
+
+    .section-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-accent);
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .section-intro {
+      font-size: 1.1rem;
+      color: var(--color-text-muted);
+      max-width: 640px;
+      margin-bottom: 3rem;
+      line-height: 1.7;
+    }
+
+    /* Services / Pricing Cards */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .pricing-card {
+      background: var(--color-card);
+      border: 1px solid var(--color-border);
+      border-radius: 10px;
+      padding: 2.25rem 2rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pricing-card.featured {
+      border-color: var(--color-accent);
+      box-shadow: 0 0 0 1px var(--color-accent);
+      position: relative;
+    }
+
+    .pricing-card.featured::before {
+      content: "Most Popular";
+      position: absolute;
+      top: -0.75rem;
+      left: 1.5rem;
+      background: var(--color-accent);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.75rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .pricing-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .pricing-card .price {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--color-accent);
+      margin-bottom: 0.25rem;
+    }
+
+    .pricing-card .price-note {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .pricing-card .description {
+      color: var(--color-text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+
+    .pricing-card ul {
+      list-style: none;
+      margin-bottom: 2rem;
+      flex-grow: 1;
+    }
+
+    .pricing-card li {
+      padding: 0.4rem 0;
+      padding-left: 1.5rem;
+      position: relative;
+      font-size: 0.95rem;
+      color: var(--color-text-muted);
+    }
+
+    .pricing-card li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.7rem;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--color-accent);
+      opacity: 0.6;
+    }
+
+    /* About */
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .about-text {
+      font-size: 1.05rem;
+      color: var(--color-text-muted);
+      line-height: 1.8;
+    }
+
+    .about-text p + p {
+      margin-top: 1.25rem;
+    }
+
+    .credentials {
+      background: var(--color-card);
+      border: 1px solid var(--color-border);
+      border-radius: 10px;
+      padding: 2rem;
+    }
+
+    .credentials h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .credentials li {
+      padding: 0.5rem 0;
+      font-size: 0.95rem;
+      color: var(--color-text-muted);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .credentials li:last-child {
+      border-bottom: none;
+    }
+
+    .credentials ul {
+      list-style: none;
+    }
+
+    /* Details */
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .detail-block h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .detail-block p,
+    .detail-block li {
+      color: var(--color-text-muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .detail-block ul {
+      list-style: none;
+      margin-top: 0.5rem;
+    }
+
+    .detail-block li {
+      padding: 0.3rem 0;
+      padding-left: 1.25rem;
+      position: relative;
+    }
+
+    .detail-block li::before {
+      content: "\2013";
+      position: absolute;
+      left: 0;
+      color: var(--color-accent);
+    }
+
+    /* CTA */
+    .cta-section {
+      background: #0D0D0D;
+      color: var(--color-hero-text);
+      text-align: center;
+      padding: 5rem 0;
+    }
+
+    .cta-section h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      margin-bottom: 1rem;
+    }
+
+    .cta-section p {
+      font-size: 1.1rem;
+      opacity: 0.85;
+      max-width: 520px;
+      margin: 0 auto 2rem;
+      line-height: 1.7;
+    }
+
+    .cta-section .btn:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 3px;
+    }
+
+    /* Footer */
+    footer {
+      padding: 2rem 0;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      border-top: 1px solid var(--color-border);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .about-content {
+        grid-template-columns: 1fr;
+      }
+      .details-grid {
+        grid-template-columns: 1fr;
+      }
+      nav {
+        display: none;
+      }
+      .hero {
+        padding: 3.5rem 0 4.5rem;
+      }
+      section {
+        padding: 3.5rem 0;
+      }
+    }
+
+    /* Focus styles for accessibility */
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--color-accent);
+      outline-offset: 3px;
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .btn {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header>
+    <div class="container header-inner">
+      <a href="#" class="logo" aria-label="Backcountry Burros home"><img src="logo.jpg" alt="Backcountry Burros logo">Backcountry Burros</a>
+      <nav aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#details">Details</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container">
+        <img src="logo.jpg" alt="Backcountry Burros of Montana" class="hero-logo">
+        <h1 id="hero-heading">Your camp. Already there.</h1>
+        <p>Drop camp service in Montana's Pintler Mountains. We pack it in so you can enjoy the backcountry without the burden.</p>
+        <a href="#contact" class="btn">Get in Touch</a>
+        <p class="hero-detail">Serving the Pintler Mountains &bull; June through September</p>
+      </div>
+    </section>
+
+    <!-- Services / Pricing -->
+    <section id="services" aria-labelledby="services-heading">
+      <div class="container">
+        <p class="section-label">Services &amp; Pricing</p>
+        <h2 class="section-heading" id="services-heading">Three ways to get into the backcountry</h2>
+        <p class="section-intro">Whether you need a pack string or a fully outfitted camp, we'll meet you where you are. You bring the food and the know-how. We handle the rest.</p>
+
+        <div class="pricing-grid">
+          <!-- Tier 1 -->
+          <div class="pricing-card">
+            <h3>Pack Service</h3>
+            <p class="price">From $900</p>
+            <p class="price-note">Per trip, pack in &amp; pack out</p>
+            <p class="description">You bring everything. We haul it to your campsite with our pack string and come back for it when you're done.</p>
+            <ul>
+              <li>Pack in and pack out included</li>
+              <li>Up to 3 animals (360 lbs capacity)</li>
+              <li>Pre-scouted permitted campsites</li>
+              <li>Trip planning consultation</li>
+              <li>Additional animals available</li>
+            </ul>
+            <a href="#contact" class="btn btn-outline">Get in Touch</a>
+          </div>
+
+          <!-- Tier 2 -->
+          <div class="pricing-card featured">
+            <h3>Pack + Gear</h3>
+            <p class="price">From $1,400</p>
+            <p class="price-note">Per trip, pack in &amp; pack out</p>
+            <p class="description">Show up light. Your gear is waiting at camp when you arrive. Tents, sleeping setup, camp kitchen&mdash;all of it.</p>
+            <ul>
+              <li>Everything in Pack Service</li>
+              <li>Tent and shelter</li>
+              <li>Sleeping bags and pads</li>
+              <li>Camp kitchen and cookware</li>
+              <li>Camp chairs and table</li>
+              <li>Bear-resistant food storage</li>
+            </ul>
+            <a href="#contact" class="btn">Get in Touch</a>
+          </div>
+
+          <!-- Tier 3 -->
+          <div class="pricing-card">
+            <h3>Full Camp Setup</h3>
+            <p class="price">From $2,000</p>
+            <p class="price-note">Per trip, pack in &amp; pack out</p>
+            <p class="description">Walk into a fully set up camp. Tent pitched, kitchen ready, fire ring prepped. Bring your food and yourself.</p>
+            <ul>
+              <li>Everything in Pack + Gear</li>
+              <li>Camp fully assembled on arrival</li>
+              <li>Firewood gathered and prepped</li>
+              <li>Water filtration setup</li>
+              <li>Site-specific recommendations</li>
+              <li>The full backcountry experience, simplified</li>
+            </ul>
+            <a href="#contact" class="btn btn-outline">Get in Touch</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <p class="section-label">About</p>
+        <h2 class="section-heading" id="about-heading">Not just a pack string</h2>
+        <div class="about-content">
+          <div class="about-text">
+            <p>Backcountry Burros is run by Stef, a lifelong backcountry professional who knows the Pintler Mountains and the gear you'll need to enjoy them. This isn't a logistics company with animals&mdash;it's an outfitter who understands what it takes to camp well in the backcountry.</p>
+            <p>When you book with us, you're getting years of experience in guiding, outfitting, backcountry hunting, and fishing distilled into a service designed for people who know what they're doing but want the load off their backs.</p>
+            <p>We operate on permitted campsites in the Pintler Mountains through established outfitter partnerships. Every site we use is vetted, legal, and chosen for the experience it offers.</p>
+          </div>
+          <div class="credentials">
+            <h3>Background</h3>
+            <ul>
+              <li>Professional guiding and outfitting experience</li>
+              <li>Wilderness medical certification</li>
+              <li>Backcountry hunter and angler</li>
+              <li>Permitted campsites through outfitter partnerships</li>
+              <li>Based in western Montana</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Details -->
+    <section id="details" aria-labelledby="details-heading">
+      <div class="container">
+        <p class="section-label">Good to know</p>
+        <h2 class="section-heading" id="details-heading">What to expect</h2>
+        <div class="details-grid">
+          <div class="detail-block">
+            <h3>Season</h3>
+            <p>We operate from June through September in the Pintler Mountains. Exact dates depend on conditions and snowpack each year.</p>
+          </div>
+          <div class="detail-block">
+            <h3>Who this is for</h3>
+            <p>Experienced backcountry campers, hunters, and anglers who know how to take care of themselves in the wilderness but want pack support to get deeper or stay longer.</p>
+          </div>
+          <div class="detail-block">
+            <h3>What you bring</h3>
+            <ul>
+              <li>Your own food and water</li>
+              <li>Personal clothing and footwear</li>
+              <li>Bear spray</li>
+              <li>Maps, GPS, or navigation</li>
+              <li>Communication device recommended</li>
+            </ul>
+          </div>
+          <div class="detail-block">
+            <h3>What we handle</h3>
+            <ul>
+              <li>All packing and hauling</li>
+              <li>Gear rental (Tier 2 &amp; 3)</li>
+              <li>Camp setup (Tier 3)</li>
+              <li>Site recommendations and trip planning</li>
+              <li>Scheduled pack-out on your timeline</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="contact" class="cta-section" aria-labelledby="cta-heading">
+      <div class="container">
+        <h2 id="cta-heading">Ready to lighten the load?</h2>
+        <p>Tell us when you want to go and what you need. We'll figure out the rest.</p>
+        <button type="button" class="btn" onclick="return false;">Book Your Trip</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Backcountry Burros. Pintler Mountains, Montana.</p>
+    </div>
+  </footer>
+</body>
+</html>
