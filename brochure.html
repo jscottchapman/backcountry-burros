@@ -91,63 +91,92 @@
       margin-bottom: 0.2in;
     }
 
-    .service-cards {
+    .package-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.25in;
-      margin-bottom: 0.35in;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0.2in;
+      margin-bottom: 0.3in;
     }
 
-    .service-card {
+    .package-card {
       background: #1a1a1a;
       border: 1.5px solid #2a2a2a;
       border-radius: 10px;
-      padding: 1.1rem 1rem;
+      padding: 1rem 0.85rem;
+      display: flex;
+      flex-direction: column;
     }
 
-    .service-card h3 {
+    .package-card.featured {
+      border-color: #F28F38;
+      background: #1a1a1a;
+    }
+
+    .package-card .scenario {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #F28F38;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .package-card h3 {
       font-family: 'DM Serif Display', Georgia, serif;
-      font-size: 1.15rem;
+      font-size: 1.05rem;
       color: #fff;
+      margin-bottom: 0.4rem;
+      line-height: 1.25;
+    }
+
+    .package-card .total-price {
+      color: #F28F38;
+      font-weight: 700;
+      font-size: 1.6rem;
+      margin-bottom: 0.1rem;
+    }
+
+    .package-card .per-person {
+      font-size: 0.75rem;
+      color: #999;
       margin-bottom: 0.5rem;
     }
 
-    .service-card .highlight {
-      color: #F28F38;
-      font-weight: 700;
-      font-size: 1.35rem;
-      margin-bottom: 0.15rem;
-    }
-
-    .service-card .sub {
-      font-size: 0.78rem;
-      color: #999;
-      margin-bottom: 0.6rem;
-    }
-
-    .service-card ul {
+    .package-card ul {
       list-style: none;
       padding: 0;
+      flex-grow: 1;
     }
 
-    .service-card li {
-      font-size: 0.82rem;
+    .package-card li {
+      font-size: 0.76rem;
       color: #ccc;
-      padding: 0.15rem 0;
-      padding-left: 0.9rem;
+      padding: 0.12rem 0;
+      padding-left: 0.8rem;
       position: relative;
-      line-height: 1.5;
+      line-height: 1.45;
     }
 
-    .service-card li::before {
+    .package-card li::before {
       content: "";
       position: absolute;
       left: 0;
-      top: 0.5rem;
+      top: 0.42rem;
       width: 5px;
       height: 5px;
       border-radius: 50%;
+      background: #37748C;
+    }
+
+    .package-card.featured li::before {
       background: #F28F38;
+    }
+
+    .package-note {
+      font-size: 0.78rem;
+      color: #999;
+      margin-bottom: 0.3in;
+      font-style: italic;
     }
 
     /* Why section */
@@ -269,36 +298,48 @@
   <div class="content">
     <p class="intro-text">Backcountry campsite rental and pack service with game retrieval on the Beaverhead-Deer Lodge National Forest. We operate on permitted campsites via Forest Service permit, packing your gear in and out with our burros so you can focus on the hunt.</p>
 
-    <!-- Services -->
-    <h2 class="services-header">Our Services</h2>
-    <div class="service-cards">
-      <div class="service-card">
-        <h3>Backcountry Campsite Rental</h3>
-        <div class="highlight">$100/night + $25/person/night</div>
-        <div class="sub">+ packer &amp; animal fees</div>
+    <!-- Sample Trips -->
+    <h2 class="services-header">Sample Trips</h2>
+    <div class="package-grid">
+      <div class="package-card">
+        <div class="scenario">Hunting Camp</div>
+        <h3>2 People, 5 Nights</h3>
+        <div class="total-price">$1,850</div>
+        <div class="per-person">$925 per person</div>
         <ul>
           <li>Permitted backcountry campsite</li>
-          <li>Full backcountry kitchen included</li>
-          <li>Pack in and pack out included</li>
-          <li>Pre-scouted, vetted locations</li>
-          <li>Scheduled pack-out on your timeline</li>
-          <li>Maximum group size: 6</li>
+          <li>Full backcountry kitchen</li>
+          <li>3 pack animals, in &amp; out</li>
+          <li>Packer/wrangler for pack-in &amp; pack-out</li>
+          <li>Trip planning &amp; coordination</li>
         </ul>
       </div>
-      <div class="service-card">
-        <h3>Pack Service &amp; Game Retrieval</h3>
-        <div class="highlight">From $400</div>
-        <div class="sub">Standalone or add-on to campsite</div>
+      <div class="package-card featured">
+        <div class="scenario">Group Hunting Camp</div>
+        <h3>3 People, 5 Nights</h3>
+        <div class="total-price">$2,225</div>
+        <div class="per-person">$742 per person</div>
         <ul>
-          <li>Standalone game retrieval: $400/trip</li>
-          <li>Game retrieval add-on: $150/trip</li>
-          <li>Packer/wrangler: $250/day</li>
-          <li>Pack animal: $100/animal/direction</li>
-          <li>3-animal minimum per trip</li>
-          <li>Additional animals: $125/animal/dir.</li>
+          <li>Permitted backcountry campsite</li>
+          <li>Full backcountry kitchen</li>
+          <li>4 pack animals, in &amp; out</li>
+          <li>Packer/wrangler for pack-in &amp; pack-out</li>
+          <li>Trip planning &amp; coordination</li>
+        </ul>
+      </div>
+      <div class="package-card">
+        <div class="scenario">After the Hunt</div>
+        <h3>Game Retrieval</h3>
+        <div class="total-price">$400</div>
+        <div class="per-person">Standalone service</div>
+        <ul>
+          <li>Packer &amp; animals dispatched</li>
+          <li>Retrieve and pack out your game</li>
+          <li>Or add to any camp booking for $150</li>
         </ul>
       </div>
     </div>
+    <p class="package-note">Pricing varies by group size, number of animals, and trip duration. All trips include permitted campsite, full backcountry kitchen, pack-in/out, and trip planning. Contact us for a custom quote.</p>
 
     <!-- Why Backcountry Burros -->
     <h2 class="why-header">Why Backcountry Burros</h2>
